@@ -9,6 +9,12 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ThemeProvider } from "@/lib/theme";
+import { StoreProvider } from "@/lib/store";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -72,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Akash Fashions — Premium Menswear, Tailored for a Lifetime" },
+      { name: "description", content: "Premium men's fashion crafted in our atelier. Shirts, jackets, watches, shoes and accessories made from the world's finest fabrics." },
+      { name: "author", content: "Akash Fashions" },
+      { property: "og:title", content: "Akash Fashions — Premium Menswear" },
+      { property: "og:description", content: "Premium men's fashion crafted in our atelier." },
+      { property: "og:site_name", content: "Akash Fashions" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -113,7 +119,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <ThemeProvider>
+        <StoreProvider>
+          <Navbar />
+          <main className="min-h-screen">
+            <Outlet />
+          </main>
+          <Footer />
+          <WhatsAppButton />
+          <Toaster />
+        </StoreProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
