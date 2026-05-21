@@ -55,7 +55,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     cart, wishlist, recent,
     cartCount: cart.reduce((s, c) => s + c.qty, 0),
     cartTotal: cart.reduce((s, c) => {
-      const p = productMap[Object.values(productMap).find(p => p.id === c.productId)?.slug ?? ""] as Product | undefined;
       const prod = Object.values(productMap).find(p => p.id === c.productId);
       return s + (prod ? prod.price * c.qty : 0);
     }, 0),
